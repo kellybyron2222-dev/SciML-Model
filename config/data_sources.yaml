@@ -1,0 +1,161 @@
+# Data Sources Configuration for Western Canada
+
+# Well Log Data Sources
+well_logs:
+  alberta:
+    name: "Alberta Energy Regulator (AER)"
+    base_url: "https://www.aer.ca/providing-information/data-and-reports/data-and-reports-publications"
+    data_type: "LAS files"
+    api_endpoint: null
+    description: "Processed well logs from Alberta oil and gas wells"
+    coverage: "Province-wide"
+    
+  british_columbia:
+    name: "BC Oil and Gas Commission (BCOGC)"
+    base_url: "https://www.bcogc.ca/area-interest"
+    data_type: "LAS files"
+    api_endpoint: null
+    description: "Processed well logs from BC oil and gas wells"
+    coverage: "Province-wide"
+
+# Seismic Data Sources
+seismic:
+  geological_survey_canada:
+    name: "Geological Survey of Canada (GSC)"
+    base_url: "https://open.canada.ca/data/en/dataset"
+    data_type: "Processed seismic data"
+    api_endpoint: null
+    description: "Publicly available processed seismic surveys"
+    coverage: "Western Canada"
+    
+  alberta_geological_survey:
+    name: "Alberta Geological Survey"
+    base_url: "https://ags.aer.ca/"
+    data_type: "Processed seismic data"
+    api_endpoint: null
+    description: "Regional seismic datasets"
+    coverage: "Alberta"
+
+# Gravity Data Sources
+gravity:
+  canada_gravimetric:
+    name: "Canada Gravimetric Database"
+    base_url: "https://www.nrcan.gc.ca/science-data/data-science/geoscience/geophysics/gravity/10949"
+    data_type: "Gravity anomaly data"
+    api_endpoint: null
+    description: "National gravity database"
+    coverage: "Canada-wide"
+    
+  gsc_gravity_maps:
+    name: "GSC Gravity Maps"
+    base_url: "https://open.canada.ca/data/en/dataset"
+    data_type: "Gravity maps"
+    api_endpoint: null
+    description: "Regional gravity anomaly maps"
+    coverage: "Western Canada"
+
+# Electromagnetic (EM) Data Sources
+electromagnetic:
+  gsc_airborne_em:
+    name: "GSC Airborne EM Surveys"
+    base_url: "https://open.canada.ca/data/en/dataset"
+    data_type: "Airborne EM data"
+    api_endpoint: null
+    description: "Airborne electromagnetic survey data"
+    coverage: "Western Canada"
+    
+  provincial_em:
+    name: "Provincial EM Datasets"
+    base_url: "Various provincial portals"
+    data_type: "EM data"
+    api_endpoint: null
+    description: "Provincial electromagnetic surveys"
+    coverage: "Western Canada provinces"
+
+# LiDAR Topographic Data Sources
+lidar:
+  opentopography:
+    name: "OpenTopography"
+    base_url: "https://opentopography.org/"
+    data_type: "LiDAR point clouds and DEMs"
+    api_endpoint: "https://portal.opentopography.org/API"
+    description: "Global LiDAR data portal"
+    coverage: "Western Canada"
+    
+  provincial_lidar:
+    name: "Provincial LiDAR Inventories"
+    base_url: "Various provincial portals"
+    data_type: "LiDAR data"
+    api_endpoint: null
+    description: "Provincial LiDAR collections"
+    coverage: "Western Canada provinces"
+
+# Geological Map Sources
+geological_maps:
+  geological_survey_canada:
+    name: "Geological Survey of Canada (GSC)"
+    base_url: "https://geoscan.nrcan.gc.ca/"
+    data_type: "Geological maps"
+    api_endpoint: "https://maps.canada.ca/geoserver/wms"
+    description: "National geological maps via WMS"
+    coverage: "Canada-wide"
+    
+  alberta_geological_survey:
+    name: "Alberta Geological Survey"
+    base_url: "https://ags.aer.ca/"
+    data_type: "Geological maps"
+    api_endpoint: null
+    description: "Alberta geological maps and datasets"
+    coverage: "Alberta"
+    
+  bc_geological_survey:
+    name: "BC Geological Survey"
+    base_url: "https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/geoscience/geological-maps"
+    data_type: "Geological maps"
+    api_endpoint: null
+    description: "BC geological maps"
+    coverage: "British Columbia"
+    
+  saskatchewan_geological_survey:
+    name: "Saskatchewan Geological Survey"
+    base_url: "https://www.saskatchewan.ca/government/public-safety-and-emergency-measures/fire-and-flood-maps/geological-maps"
+    data_type: "Geological maps"
+    api_endpoint: null
+    description: "Saskatchewan geological maps"
+    coverage: "Saskatchewan"
+
+# Regional Focus Areas
+regional_focus:
+  athabasca:
+    name: "Athabasca Oil Sands Region"
+    bounds:
+      lat_min: 54.0
+      lat_max: 57.0
+      lon_min: -111.0
+      lon_max: -110.0
+    priority: "high"
+    
+  peace_river:
+    name: "Peace River Region"
+    bounds:
+      lat_min: 56.0
+      lat_max: 58.0
+      lon_min: -120.0
+      lon_max: -117.0
+    priority: "medium"
+    
+  montney:
+    name: "Montney Formation Region"
+    bounds:
+      lat_min: 55.0
+      lat_max: 57.0
+      lon_min: -122.0
+      lon_max: -119.0
+    priority: "high"
+
+# Data Storage Configuration
+storage:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  cache_dir: "data/cache"
+  max_cache_size_gb: 50

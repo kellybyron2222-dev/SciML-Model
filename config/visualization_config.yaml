@@ -1,0 +1,233 @@
+# Visualization Configuration
+
+# Regional View (Google Earth-like)
+regional_view:
+  enabled: true
+  framework: "dash"
+  
+  # Terrain Visualization
+  terrain:
+    enabled: true
+    data_source: "lidar"
+    elevation_exaggeration: 1.5
+    color_scheme: "terrain"
+    hillshading: true
+    
+  # Map Layers
+  layers:
+    - name: "geology"
+      enabled: true
+      opacity: 0.7
+      source: "geological_maps"
+      wms_endpoint: "https://maps.canada.ca/geoserver/wms"
+      
+    - name: "wells"
+      enabled: true
+      opacity: 1.0
+      source: "well_logs"
+      symbol_size: 5
+      color_by: "depth"
+      
+    - name: "gravity"
+      enabled: true
+      opacity: 0.6
+      source: "gravity"
+      colormap: "viridis"
+      
+    - name: "em"
+      enabled: true
+      opacity: 0.6
+      source: "electromagnetic"
+      colormap: "plasma"
+      
+    - name: "seismic_lines"
+      enabled: true
+      opacity: 0.8
+      source: "seismic"
+      line_width: 2
+      
+    - name: "lidar"
+      enabled: true
+      opacity: 0.5
+      source: "lidar"
+      colormap: "terrain"
+      
+  # Camera Controls
+  camera:
+    default_zoom: 6
+    default_center:
+      lat: 55.5
+      lon: -115.0
+    min_zoom: 4
+    max_zoom: 12
+    tilt_range: [0, 60]
+    
+  # Interaction
+  interaction:
+    selection_enabled: true
+    measurement_tools: true
+    layer_toggling: true
+    time_slider: false
+
+# 2D Subsurface View
+subsurface_2d:
+  enabled: true
+  framework: "plotly"
+  
+  # Cross-section Generation
+  cross_sections:
+    enabled: true
+    default_orientation: "vertical"
+    interpolation_method: "linear"
+    max_distance_km: 50
+    
+  # Well Log Visualization
+  well_logs:
+    enabled: true
+    display_mode: "tracks"
+    default_curves:
+      - "GR"
+      - "RHOB"
+      - "NPHI"
+      - "DT"
+      - "RES"
+    depth_axis: "true"
+    log_scale: ["RES"]
+    
+  # Seismic Overlay
+  seismic:
+    enabled: true
+    overlay_type: "wiggle"
+    transparency: 0.5
+    gain: 1.0
+    
+  # Property Prediction Overlay
+  predictions:
+    enabled: true
+    properties:
+      - "porosity"
+      - "permeability"
+      - "fluid_saturation"
+    colormap: "jet"
+    show_uncertainty: true
+    
+  # Layout
+  layout:
+    width: 1200
+    height: 800
+    margin: [50, 50, 50, 50]
+    background_color: "white"
+
+# 3D Subsurface View
+subsurface_3d:
+  enabled: true
+  framework: "pyvista"
+  
+  # Volumetric Rendering
+  volumetric:
+    enabled: true
+    rendering_method: "ray_casting"
+    opacity: 0.3
+    colormap: "viridis"
+    
+  # Iso-surfaces
+  iso_surfaces:
+    enabled: true
+    properties:
+      - name: "porosity"
+        values: [0.1, 0.15, 0.2, 0.25]
+        opacity: 0.6
+      - name: "permeability"
+        values: [1, 10, 100, 1000]
+        opacity: 0.6
+        log_scale: true
+        
+  # Interactive Slicing
+  slicing:
+    enabled: true
+    slice_planes:
+      - "x"
+      - "y"
+      - "z"
+    opacity: 0.8
+    
+  # Well Visualization
+  wells:
+    enabled: true
+    display_as: "tubes"
+    tube_radius: 0.5
+    color_by: "depth"
+    
+  # Camera Controls
+  camera:
+    default_position: [1000, 1000, 1000]
+    default_focal_point: [0, 0, 0]
+    interactive: true
+    
+  # Performance
+  performance:
+    max_points: 1000000
+    downsample_factor: 2
+    use_gpu: true
+
+# Color Schemes
+color_schemes:
+  porosity:
+    colormap: "jet"
+    range: [0.0, 0.35]
+    units: "fraction"
+    
+  permeability:
+    colormap: "hot"
+    range: [0.01, 1000]
+    units: "mD"
+    log_scale: true
+    
+  fluid_saturation:
+    colormap: "RdYlBu"
+    range: [0.0, 1.0]
+    units: "fraction"
+    
+  lithology:
+    colormap: "tab20"
+    categories:
+      - "sandstone"
+      - "shale"
+      - "limestone"
+      - "dolomite"
+      - "coal"
+      - "siltstone"
+      
+  gravity:
+    colormap: "seismic"
+    range: [-100, 100]
+    units: "mGal"
+    
+  em:
+    colormap: "plasma"
+    range: [0, 1000]
+    units: "mS/m"
+
+# Export Options
+export:
+  formats:
+    - "png"
+    - "pdf"
+    - "svg"
+    - "vtk"
+  resolution: 300
+  transparent_background: false
+
+# UI Layout
+ui_layout:
+  theme: "light"
+  sidebar:
+    enabled: true
+    width: 300
+    collapsible: true
+  main_panel:
+    layout: "grid"
+    grid_columns: 2
+  toolbar:
+    enabled: true
+    position: "top"
